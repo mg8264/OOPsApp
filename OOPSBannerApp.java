@@ -1,59 +1,66 @@
-import java.util.*;
-class OOPSBannerApp {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        UC6 ob=new UC6();
-        String s1[] = ob.getOPattern();
-        String s2[] = ob.getOPattern();
-        String s3[] = ob.getPPattern();
-        String s4[] = ob.getSPattern();
-        for(int i=0;i<9;i++){
-            System.out.print(s1[i]+" "+s2[i]+" "+s3[i]+" "+s4[i]);
-            System.out.println();
+public class OOPSBannerApp {
+    static class CharacterPatternMap{
+        private char character;
+        private String[] pattern;
+
+    public CharacterPatternMap(char character,String[] pattern){
+        this.character=character;
+        this.pattern=pattern;
+    }
+    public char getCharacter(){
+        return character;
+    }
+    public String[] getPattern(){
+        return pattern;
+    }
+}
+
+public static void main(String[] args){
+    CharacterPatternMap[] letters = {
+        new CharacterPatternMap('O', new String[]{
+                "   ***   ",
+                " **   ** ",
+                "**     **",
+                "**     **",
+                "**     **",
+                " **   ** ",
+                "   ***   "
+        }),
+        new CharacterPatternMap('O', new String[]{
+                "   ***   ",
+                " **   ** ",
+                "**     **",
+                "**     **",
+                "**     **",
+                " **   ** ",
+                "   ***   "
+        }),
+        new CharacterPatternMap('P', new String[]{
+                "******   ",
+                "**    ** ",
+                "**     **",
+                "**    ** ",
+                "******   ",
+                "**       ",
+                "**       "
+        }),
+        new CharacterPatternMap('S', new String[]{
+                "   ***** ",
+                " **      ",
+                "**       ",
+                "  *****  ",
+                "      ** ",
+                " **   ** ",
+                "  *****  "
+        })
+    };
+
+    for (int row = 0; row < 7; row++) {
+        StringBuilder line = new StringBuilder();
+        for (CharacterPatternMap letter : letters) {
+            line.append(letter.getPattern()[row]).append("  ");
+        }
+        System.out.println(line);
         }
     }
-    
-    public String[] getOPattern()
-    {
-
-        String lines[] ={("   ***   "),
-                         (" **   ** "),
-                         ("**     **"),
-                         ("**     **"),
-                         ("**     **"),
-                         ("**     **"),
-                         ("**     **"),
-                         (" **   ** "),
-                         ("   ***   "),
-        }; 
-        return lines;
-    }
-
-    public String[] getPPattern()
-    {
-        String lines[]={("  ******  "),
-                        (" **    ** "),
-                        (" **     **"),
-                        (" **    ** "),
-                        (" ******   "),
-                        (" **       "),
-                        (" **       "),
-                        (" **       " ),
-                        (" **       ")};
-        return lines;
-    }
-
-    public String[] getSPattern(){
-        String lines[]={("    *****"),
-                        ("  **"),
-                        (" **"),
-                        ("  **"),
-                        ("    ***"),
-                        ("       **"),
-                        ("         **"),
-                        ("        **"),
-                        ("   *****")};
-        return lines;
-    }
-
 }
